@@ -58,3 +58,15 @@ Arayüz: `template.html`, `style.css`, `app.js`, `features.js`, `ui-v2.js`, `ui-
 ## Veri davranışı
 
 Tarayıcı anahtarı `din-rotasi-v1` korunur. Eski toplam puan ve cevap sayıları tutulur; bulunmayan soru kimlikleri temizlenir. Soru kimliği korunan kayıtlarda soru metni ve seçenekler güncellenmiş olabilir. Aktif tur yenilemede kapanır; bitirilmemiş deneme puanlanmaz. Son 20 denemenin özeti ve soru/kavram tekrar listeleri yalnız bu tarayıcıda saklanır. Hesap veya kişisel bilgi istenmez. Depolama engellenirse oyun o oturumda çalışır ve uyarı gösterir.
+
+## Konu videoları
+
+Ana menüdeki **Videolar** alanı veya ana sayfadaki video kartı, öğretmenin gönderdiği konu anlatımlarını açar. İlk video 9. sınıf Maarif Modeli 1. ünite **Allah–İnsan İlişkisi** (7:32). Dosya siteyle birlikte sunulur; harici oynatıcı veya üyelik gerekmez. Mobilde yerinde oynatma, tam ekran, durdurma, zaman çubuğu ve 0,75–2× hız seçenekleri vardır. Video otomatik başlamaz; açılışta yalnız kapak yüklenir.
+
+Kaldığı yer ve videonun sonuna ulaşma durumu ayrı `din-rotasi-videos-v1` kaydında tutulur; soru/kavram puanları değişmez. Videodan çıkarken oynatma durur. Tamamlanmamış videolar bir sonraki oynatmada kayıtlı yerden devam eder. Kayıt engellense de oynatma çalışır.
+
+Video Maarif Modeli sınıf/ünite adıyla etiketlenir. Altındaki Bilgi ve İnanç / İslam ve İbadet bağlantıları, mevcut 2018 programlı TYT soru bankasındaki **ilişkili konulara** gider; aynı programın bire bir ünite testi olarak sunulmaz.
+
+Yeni videolar `videos.json` listesine eklenir; dosyaları `assets/videos/` altında saklanır. Her kayıtta benzersiz `id`, `grade`, `unit`, `title`, `description`, `program`, saniye cinsinden `duration`, `src`, `poster` ve mevcut konu kimliklerinden `relatedTopics` bulunur. `python3 build.py` ardından `node test-game.cjs` ve `node test-videos.cjs` çalıştırılır.
+
+Orijinal yükleme değiştirilmedi. Web kopyası 720p H.264/AAC olarak, slaytlara uygun 12 kare/sn ve daha küçük dosya boyutuyla hazırlanmıştır. Video öncesi sürüm `backup/before-videos-2026-11-30` dalındadır; klasik arayüz de korunur.
