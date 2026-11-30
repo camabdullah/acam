@@ -1,0 +1,14 @@
+[
+  {
+    "id": "9-allah-insan-iliskisi",
+    "grade": 9,
+    "unit": 1,
+    "title": "Allah–İnsan İlişkisi",
+    "description": "İnsanın yaratılışı, doğru bilgiye ulaşma, ibadet, dua, tövbe ve Allah’ın isimleri.",
+    "program": "Maarif Modeli",
+    "duration": 452,
+    "src": "assets/videos/9-allah-insan-iliskisi.mp4",
+    "poster": "assets/video-poster.jpg",
+    "relatedTopics": ["bilgi", "ibadet"]
+  }
+]

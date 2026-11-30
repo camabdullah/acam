@@ -5,7 +5,7 @@ function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textCont
 const memory=new Map();
 const ctx={console,Intl,Date,Math,JSON,Number,String,Array,Set,Promise,Error,document:{body:{classList:{toggle(){}}},querySelector(){return null},getElementById:element,querySelectorAll(){return []},addEventListener(n,f){listeners[n]=f}},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},window:{scrollTo(){},addEventListener(){}},setInterval:()=>1,clearInterval(){}};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(__dirname+'/questions.js','utf8')+fs.readFileSync(__dirname+'/app.js','utf8').replace('/*FEATURES*/',fs.readFileSync(__dirname+'/features.js','utf8')).replace('/*UIV2*/',fs.readFileSync(__dirname+'/ui-v2.js','utf8')),ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/questions.js','utf8')+fs.readFileSync(__dirname+'/app.js','utf8').replace('/*FEATURES*/',fs.readFileSync(__dirname+'/features.js','utf8')).replace('/*VIDEOS*/',fs.readFileSync(__dirname+'/videos.js','utf8').replace('/*VIDEO_DATA*/',fs.readFileSync(__dirname+'/videos.json','utf8'))).replace('/*UIV2*/',fs.readFileSync(__dirname+'/ui-v2.js','utf8')),ctx);
 const run=s=>vm.runInContext(s,ctx);
 assert.equal(run('TOPICS.length'),10);
 assert.equal(run('new Set(QUESTIONS.map(q=>q.id)).size===QUESTIONS.length'),true);
